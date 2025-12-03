@@ -1,16 +1,8 @@
-import React, { useEffect, useState } from "react";
-import axios from "axios";
+import React from "react";
+import { FaEye, FaEdit, FaTrash } from "react-icons/fa";
 import "./CourseList.css"; // keep your existing styles
 
-const CourseList = () => {
-  const [courses, setCourses] = useState([]);
-
-  useEffect(() => {
-    axios
-      .get("http://localhost:8080/api/courses")
-      .then((response) => setCourses(response.data))
-      .catch((error) => console.error("Error fetching courses:", error));
-  }, []);
+const CourseList = ({ courses, onViewStudents, onEditCourse, onDeleteCourse }) => {
 
   return (
     <div className="course-list-container">
@@ -27,11 +19,12 @@ const CourseList = () => {
               <th>Level</th>
               <th>Price</th>
               <th>Status</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody>
             {courses.map((course) => (
-              <tr key={course.id}>
+              <tr key={course.courseId}>
                 <td>{course.title}</td>
                 <td>{course.description}</td>
                 <td>{course.duration} hrs</td>
@@ -43,6 +36,17 @@ const CourseList = () => {
                   ) : (
                     <span className="inactive-badge">Inactive</span>
                   )}
+                </td>
+                <td>
+                  <button className="btn btn-info btn-sm" onClick={() => onViewStudents(course.courseId)} title="View Enrolled Students">
+                    <FaEye />
+                  </button>
+                  <button className="btn btn-warning btn-sm" onClick={() => onEditCourse(course)} title="Edit Course">
+                    <FaEdit />
+                  </button>
+                  <button className="btn btn-danger btn-sm" onClick={() => onDeleteCourse(course.courseId)} title="Delete Course">
+                    <FaTrash />
+                  </button>
                 </td>
               </tr>
             ))}

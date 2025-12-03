@@ -8,7 +8,7 @@ import java.time.LocalDateTime;
 public class User {
 
     public enum Role {
-        STUDENT, TRAINER, TRAINING_MANAGER, ADMIN
+        ADMIN, STUDENT, TRAINER, TRAINING_MANAGER
     }
 
     @Id

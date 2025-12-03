@@ -1,35 +1,38 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
+import axios from "axios";
 import "./LoginForm.css";   // ✅ import css
 
 const LoginForm = () => {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("");
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (!role) {
-      alert("Please select a role ❌");
-      return;
-    }
+    try {
+      const response = await axios.post("http://localhost:8080/api/users/login", {
+        email,
+        password,
+      });
 
-    if (role === "ADMIN" && email === "admin@example.com" && password === "admin123") {
-      localStorage.setItem("role", "ADMIN");
-      alert("Admin Login Successful ✅");
-      navigate("/");
-    } else if (role === "TRAINER" && email === "trainer@example.com" && password === "trainer123") {
-      localStorage.setItem("role", "TRAINER");
-      alert("Trainer Login Successful ✅");
-      navigate("/");
-    } else if (role === "STUDENT" && email === "student@example.com" && password === "student123") {
-      localStorage.setItem("role", "STUDENT");
-      alert("Student Login Successful ✅");
-      navigate("/");
-    } else {
-      alert("Invalid credentials ❌");
+      const user = response.data;
+      localStorage.setItem("role", user.role);
+      localStorage.setItem("userId", user.id);
+      alert("Login Successful ✅");
+      if (user.role === "ADMIN") {
+        navigate("/admin-dashboard");
+      } else if (user.role === "TRAINER") {
+        navigate("/trainer-dashboard");
+      } else if (user.role === "STUDENT") {
+        navigate("/student-dashboard");
+      } else {
+        alert("Unknown role ❌");
+      }
+    } catch (error) {
+      console.error("Login error:", error);
+      alert(error.response?.data || "Invalid credentials ❌");
     }
   };
 
@@ -54,15 +57,13 @@ const LoginForm = () => {
             required
           />
 
-          <select value={role} onChange={(e) => setRole(e.target.value)} required>
-            <option value="">-- Select Role --</option>
-            <option value="ADMIN">Admin</option>
-            <option value="TRAINER">Trainer</option>
-            <option value="STUDENT">Student</option>
-          </select>
+
 
           <button type="submit">Login</button>
         </form>
+        <p>
+          Don't have an account? <Link to="/signup">Sign up here</Link>
+        </p>
       </div>
     </div>
   );

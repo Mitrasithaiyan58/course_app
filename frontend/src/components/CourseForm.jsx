@@ -1,7 +1,7 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "./CourseForm.css";
 
-const CourseForm = ({ onAddCourse }) => {
+const CourseForm = ({ onAddCourse, course }) => {
   const [form, setForm] = useState({
     title: "",
     description: "",
@@ -10,6 +10,19 @@ const CourseForm = ({ onAddCourse }) => {
     price: "",
     isActive: false
   });
+
+  useEffect(() => {
+    if (course) {
+      setForm({
+        title: course.title || "",
+        description: course.description || "",
+        duration: course.duration || "",
+        level: course.level || "",
+        price: course.price || "",
+        isActive: course.isActive || false
+      });
+    }
+  }, [course]);
 
   const [errors, setErrors] = useState({});
 
@@ -31,6 +44,31 @@ const CourseForm = ({ onAddCourse }) => {
     return err;
   };
 
+  const resetForm = () => {
+    if (course) {
+      // Reset to original course values
+      setForm({
+        title: course.title || "",
+        description: course.description || "",
+        duration: course.duration || "",
+        level: course.level || "",
+        price: course.price || "",
+        isActive: course.isActive || false
+      });
+    } else {
+      // Reset to empty form
+      setForm({
+        title: "",
+        description: "",
+        duration: "",
+        level: "",
+        price: "",
+        isActive: false
+      });
+    }
+    setErrors({});
+  };
+
   const handleSubmit = (e) => {
     e.preventDefault();
     const err = validate();
@@ -38,21 +76,23 @@ const CourseForm = ({ onAddCourse }) => {
       setErrors(err);
       return;
     }
-    onAddCourse(form); // ✅ backend API will be called from App.js
-    setForm({
-      title: "",
-      description: "",
-      duration: "",
-      level: "",
-      price: "",
-      isActive: false
-    });
-    setErrors({});
+    onAddCourse(form, course); // Pass course for edit mode
+    if (!course) { // Only reset if adding new course
+      setForm({
+        title: "",
+        description: "",
+        duration: "",
+        level: "",
+        price: "",
+        isActive: false
+      });
+      setErrors({});
+    }
   };
 
   return (
     <div className="course-form-container">
-      <h2>Add Course</h2>
+      <h2>{course ? "Edit Course" : "Add Course"}</h2>
       <form onSubmit={handleSubmit}>
         <label>Title *</label>
         <input type="text" name="title" value={form.title} onChange={handleChange} />
@@ -87,16 +127,9 @@ const CourseForm = ({ onAddCourse }) => {
         <div className="form-buttons">
           <button type="submit" className="submit-btn">Submit</button>
           <button
-            type="reset"
+            type="button"
             className="reset-btn"
-            onClick={() => setForm({
-              title: "",
-              description: "",
-              duration: "",
-              level: "",
-              price: "",
-              isActive: false
-            })}
+            onClick={resetForm}
           >
             Reset
           </button>

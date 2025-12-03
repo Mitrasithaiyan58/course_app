@@ -2,10 +2,14 @@
 import React, { useState, useEffect } from "react";
 import { BrowserRouter as Router, Route, Routes, NavLink } from "react-router-dom";
 import { FaBook, FaCheckCircle } from "react-icons/fa";
-import axios from "axios"; 
+import axios from "axios";
 import CourseForm from "./components/CourseForm";
 import CourseList from "./components/CourseList";
 import LoginForm from "./components/LoginForm";   // ✅ import login
+import SignupForm from "./components/SignupForm"; // ✅ import signup
+import TrainerDashboard from "./components/TrainerDashboard";
+import AdminDashboard from "./components/AdminDashboard";
+import StudentDashboard from "./components/StudentDashboard";
 import "./App.css";
 
 function App() {
@@ -43,7 +47,7 @@ function App() {
         <div className="dashboard-top">
           <div className="dashboard-header">
             <h1>Course Management System</h1>
-            <p>Welcome to the trainer's dashboard</p>
+            <p>Welcome to the dashboard</p>
           </div>
 
           <nav className="navbar">
@@ -69,6 +73,10 @@ function App() {
             <Route path="/add-course" element={<CourseForm onAddCourse={handleAddCourse} />} />
             <Route path="/view-courses" element={<CourseList courses={courses} />} />
             <Route path="/login" element={<LoginForm />} />
+            <Route path="/signup" element={<SignupForm />} />
+            <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
+            <Route path="/admin-dashboard" element={<AdminDashboard />} />
+            <Route path="/student-dashboard" element={<StudentDashboard />} />
           </Routes>
         </div>
       </div>

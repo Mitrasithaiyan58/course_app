@@ -43,9 +43,7 @@ public class CourseController {
 
     @PutMapping("/{id}")
     public ResponseEntity<Course> updateCourse(@PathVariable Long id, @Valid @RequestBody Course course) {
-        courseService.getCourseById(id); // throws if not found
-        course.setCourseId(id);
-        return ResponseEntity.ok(courseService.addCourse(course));
+        return ResponseEntity.ok(courseService.updateCourse(id, course));
     }
 
     @DeleteMapping("/{id}")
