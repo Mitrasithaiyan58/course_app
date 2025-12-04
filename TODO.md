@@ -1,9 +1,20 @@
-# ESLint Fixes TODO
+- [x] Create Reports.jsx component with stats and charts
+- [x] Add Reports import and route in App.js
+- [x] Update AdminDashboard "View Reports" button to navigate to '/reports'
+- [ ] Create Reports.css for styling the reports page
+- [ ] Test the reports page navigation and functionality
+=======
+## New Tasks for Reports Page
+- [x] Create Reports.jsx component with stats and charts
+- [x] Add Reports import and route in App.js
+- [x] Update AdminDashboard "View Reports" button to navigate to '/reports'
+- [x] Create Reports.css for styling the reports page
+- [ ] Test the reports page navigation and functionality
 
-- [x] Remove unused 'role' and 'setRole' from LoginForm.jsx
-- [ ] Remove unused 'response' from SignupForm.jsx
-- [ ] Wrap 'fetchEnrolledCourses' in useCallback in StudentDashboard.jsx
-- [ ] Remove unused 'editingCourse' and 'setEditingCourse' from TrainerDashboard.jsx and define 'handleEditCourse' function
-- [x] Verify 'resetForm' in CourseForm.jsx (it is defined correctly)
-- [ ] Run ESLint to verify all errors are resolved
-- [ ] Test the application to ensure functionality is not broken
+## New Tasks for Manage Users Page
+- [x] Create ManageUsers.jsx component with tables for users and trainers, edit/delete buttons
+- [x] Add ManageUsers import and route in App.js
+- [x] Update AdminDashboard "Manage Users" button to navigate to '/manage-users'
+- [x] Test the manage users page navigation and functionality
+- [x] Create ManageUsers.css for styling the manage users page
+- [ ] Test the manage users page navigation and functionality

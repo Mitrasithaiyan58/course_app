@@ -10,6 +10,8 @@ import SignupForm from "./components/SignupForm"; // ✅ import signup
 import TrainerDashboard from "./components/TrainerDashboard";
 import AdminDashboard from "./components/AdminDashboard";
 import StudentDashboard from "./components/StudentDashboard";
+import Reports from "./components/Reports";
+import ManageUsers from "./components/ManageUsers";
 import "./App.css";
 
 function App() {
@@ -77,6 +79,8 @@ function App() {
             <Route path="/trainer-dashboard" element={<TrainerDashboard />} />
             <Route path="/admin-dashboard" element={<AdminDashboard />} />
             <Route path="/student-dashboard" element={<StudentDashboard />} />
+            <Route path="/reports" element={<Reports />} />
+            <Route path="/manage-users" element={<ManageUsers />} />
           </Routes>
         </div>
       </div>
